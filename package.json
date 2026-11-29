@@ -35,7 +35,7 @@
     "kysely": "0.29.8",
     "lucide-react": "^1.76.0",
     "next": "16.4.6",
-    "next-app-kit": "https://github.com/Marceltov/next-app-kit/releases/download/v0.1.7/next-app-kit-0.1.7.tgz",
+    "next-app-kit": "https://github.com/Marceltov/next-app-kit/releases/download/v0.3.0/next-app-kit-0.3.0.tgz",
     "nodemailer": "10.5.0",
     "pino": "^10",
     "print-pricing": "https://github.com/3D-Bruckner/print-pricing/archive/refs/tags/v0.1.0.tar.gz",

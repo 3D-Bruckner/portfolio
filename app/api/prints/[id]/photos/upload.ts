@@ -20,13 +20,18 @@ export async function uploadPhoto(rt: Runtime, req: Request, printId: string): P
   if (!getPrint(rt, printId).ok) return refuse(404, t.noPrint);
   let upload: Multipart;
   try {
-    upload = await readMultipart(req, { maxFileBytes: rt.config.maxPhotoMb * 1024 * 1024, maxFiles: 1, types: PHOTO_TYPES });
+    upload = await readMultipart(req, { files: { photo: { maxFileBytes: rt.config.maxPhotoMb * 1024 * 1024, maxFiles: 1, types: PHOTO_TYPES } }, strict: true });
   } catch (e) {
     if (!(e instanceof MultipartError)) throw e;
     rt.log.info({ printId, status: e.status, code: e.code }, "photo upload refused");
-    return refuse(e.status, e.code === "too_large" ? t.tooLarge : e.code === "wrong_type" ? t.notAccepted : t.incomplete);
+    return refuse(e.status, e.code === "too_large" ? t.tooLarge : t.incomplete);
   }
   try {
+    const [problem] = upload.problems;
+    if (problem) {
+      rt.log.info({ printId, code: problem.code }, "photo upload refused");
+      return refuse(problem.code === "too_large" ? 413 : 400, { too_large: t.tooLarge, wrong_type: t.notAccepted }[problem.code as string] ?? t.incomplete);
+    }
     const file = upload.files[0];
     if (!file) return refuse(400, t.noFile);
     const added = await addPhoto(rt, printId, file);
