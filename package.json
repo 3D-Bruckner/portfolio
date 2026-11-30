@@ -20,12 +20,12 @@
     "generate": "node scripts/generate-openapi.mjs"
   },
   "dependencies": {
-    "@better-auth/api-key": "1.7.21",
-    "@better-auth/cimd": "1.7.21",
-    "@better-auth/core": "1.7.21",
-    "@better-auth/mcp": "1.7.21",
-    "@better-auth/oauth-provider": "1.7.21",
-    "@better-auth/passkey": "1.7.21",
+    "@better-auth/api-key": "1.7.25",
+    "@better-auth/cimd": "1.7.25",
+    "@better-auth/core": "1.7.25",
+    "@better-auth/mcp": "1.7.25",
+    "@better-auth/oauth-provider": "1.7.25",
+    "@better-auth/passkey": "1.7.25",
     "@fontsource-variable/archivo": "5.3.0",
     "@fontsource-variable/hanken-grotesk": "5.3.0",
     "@modelcontextprotocol/server": "2.4.0",
@@ -46,7 +46,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
-    "@playwright/test": "1.65.0",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "^4",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26",
