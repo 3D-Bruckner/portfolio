@@ -33,4 +33,4 @@ The whole picture is [`docs/architecture.md`](docs/architecture.md); the tools [
 - Logs (pino, `backend/log.ts`) never hold a token, a photo's name or an email address.
 - Architectural decisions go to `docs/adr/NNNN-*.md` (MADR); a changed decision gets a new ADR that supersedes the old one.
 - Merge only when Marcel says so. The one exception: Dependabot's patch and minor bumps merge by themselves once CI's `check` is green (`.github/workflows/dependabot-automerge.yml`; the ruleset `main` requires `check`, with admins allowed to bypass). A merge by the workflow starts no push to main, so its image is built with the next merge.
-- The design is `docs/superpowers/specs/2026-11-19-portfolio-app-design.md`; the plans are in `docs/superpowers/plans/`.
+- Specs and plans are working notes and are never committed; what lasts goes into `docs/adr/` or `docs/`.

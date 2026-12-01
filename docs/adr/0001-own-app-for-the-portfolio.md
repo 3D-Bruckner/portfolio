@@ -10,7 +10,7 @@ decision-makers: Marcel Bruckner
 
 Every print on 3dbruckner.de's portfolio was a folder `src/assets/printed/<slug>/` in the site's repository: photos plus a `meta.yaml`, read by `src/lib/printed.ts` at build time. Adding one meant compressing photos with a script, a commit and a push, which can't be done from a phone on the go. 25 prints, 333 photos, 180 MiB, and a repository of about 770 MB because git keeps every photo ever committed.
 
-Marcel wants to add and change prints from his phone, without git, and have them on the site within a few minutes. The site stays static on GitHub Pages and keeps its look; visitors must never depend on the new part. The design is [`docs/superpowers/specs/2026-11-19-portfolio-app-design.md`](../superpowers/specs/2026-11-19-portfolio-app-design.md).
+Marcel wants to add and change prints from his phone, without git, and have them on the site within a few minutes. The site stays static on GitHub Pages and keeps its look; visitors must never depend on the new part.
 
 ## Decision Drivers
 
