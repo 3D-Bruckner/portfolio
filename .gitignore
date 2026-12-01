@@ -14,5 +14,7 @@ AGENTS.md
 # Scratch of the agent workflows.
 .superpowers/
 
-# Open Design: the check runs' screenshots (the designs themselves are kept).
-.open-design/.checks/
+# Design and browser tools' working files; a design that lasts is written in docs/.
+.open-design/
+Open Design/
+.playwright-mcp/
