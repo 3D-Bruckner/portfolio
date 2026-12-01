@@ -37,7 +37,7 @@ flowchart LR
 
 ## Order and categories
 
-Decided by Marcel on 2026-11-19: newest first, reorderable, with pinned showcases. A print goes to the top when it is published and can be moved anywhere; a showcase stands above all others, in an order of its own, and the showcases are also the start page's selection. Every list on the site follows this order.
+Decided by Marcel on 2026-11-19: newest first, reorderable, with pinned showcases. A print goes to the top when it is published and can be moved anywhere; a showcase stands above all others, in an order of its own. The showcases are also the start page's selection (the design's own call, like the categories below). Every list on the site follows this order.
 
 A category is a table row with a slug fixed at creation, so the site's `/portfolio#<slug>` anchors survive a rename; a new one is created explicitly, never by typing a name into a print. The app stores no category order: the site puts the category with most prints first and "Sonstiges" last.
 
