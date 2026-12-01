@@ -35,6 +35,12 @@ flowchart LR
 - The thumbnail, `<photoId>.thumb.<sha256 prefix>.jpg`, is the cutout at 256 px on its long edge, made on the first `/photos/<id>?size=thumb` and kept; the lists show it. A new cutout gets a new one (the old is removed then); it goes with its photo.
 - The upload itself stays in the request's temporary file. Upload `POST /api/prints/[id]/photos` (one file, session cookie or an API token that may write, the kit's `readMultipart`); the cutout `GET /photos/[id]` (session or API token, ETag = sha256, `no-cache` since a new crop changes it, 304 when unchanged); the original `GET /photos/[id]/original` (session only, for the crop frame). Who is asking comes from `rt.person(headers)` and `rt.apiCaller(req)`, which sign-in fills in.
 
+## Order and categories
+
+Decided by Marcel on 2026-11-19: newest first, reorderable, with pinned showcases. A print goes to the top when it is published and can be moved anywhere; a showcase stands above all others, in an order of its own. The showcases are also the start page's selection (the design's own call, like the categories below). Every list on the site follows this order.
+
+A category is a table row with a slug fixed at creation, so the site's `/portfolio#<slug>` anchors survive a rename; a new one is created explicitly, never by typing a name into a print. The app stores no category order: the site puts the category with most prints first and "Sonstiges" last.
+
 ## Surfaces
 
 - **MCP** (`backend/mcp.ts`, route `app/mcp/route.ts`): the kit's tools over the same domain functions, one per REST operation (`checkOpsMirrorTools` in `rest.test.ts`). Descriptions say what Claude needs before a call; each result's `guidance` (English, built from what the call did) what matters after it; every result naming a print carries its `url`. `create_print`/`update_print` take the field table's schemas; the other shapes both surfaces share are in `backend/shapes.ts`. The tools: [docs/mcp.md](mcp.md).

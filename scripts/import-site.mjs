@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// One-off import of 3dbruckner.de's prints into portfolio (the spec's Migration, step 1): reads src/assets/printed/<slug>/ (meta.yaml and the
+// One-off import of 3dbruckner.de's prints into portfolio: reads src/assets/printed/<slug>/ (meta.yaml and the
 // photos) and the start page's showcases (homePrints in src/pages/index.astro) from a checkout of 3D-Bruckner/3dbruckner, and creates each
 // print through portfolio's REST API with its slug, fields, categories, photos in filename order and cover, published. Then the showcases
 // in the start page's order and the rest in today's portfolio order (by folder name).

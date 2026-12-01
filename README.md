@@ -2,7 +2,7 @@
 
 Where 3dbruckner.de's prints are put in: their photos and details, from the phone or through Claude. Every change to what the site shows triggers the site build, which reads the published prints from this app's export. Visitors never reach this app.
 
-A Next.js app on [next-app-kit](https://github.com/Marceltov/next-app-kit), which brings the sign-in, API tokens, MCP, REST, migrations and uploads. The design is [`docs/superpowers/specs/2026-11-19-portfolio-app-design.md`](docs/superpowers/specs/2026-11-19-portfolio-app-design.md), approved by Marcel on 2026-11-19.
+A Next.js app on [next-app-kit](https://github.com/Marceltov/next-app-kit), which brings the sign-in, API tokens, MCP, REST, migrations and uploads. Why it is built this way, and what was decided along the way: [ADR 0001](docs/adr/0001-own-app-for-the-portfolio.md).
 
 ## Running it locally
 
@@ -31,7 +31,7 @@ Open the app in Safari, tap Share, then "Add to Home Screen". It then opens full
 
 ## Deploying it
 
-CI publishes `ghcr.io/3d-bruckner/portfolio:main` from main once the checks passed. The server runs it from `compose.yaml` and `.env` alone ([`compose.yaml`](compose.yaml) here is that file); portfolio's deployment on products-1, behind gewerbe-1's Caddy, lives in [`3D-Bruckner/stacks`](https://github.com/3D-Bruckner/stacks) (`portfolio/`, written with plan 4).
+CI publishes `ghcr.io/3d-bruckner/portfolio:main` from main once the checks passed. The server runs it from `compose.yaml` and `.env` alone ([`compose.yaml`](compose.yaml) here is that file); portfolio's deployment on products-1, behind gewerbe-1's Caddy, lives in [`3D-Bruckner/stacks`](https://github.com/3D-Bruckner/stacks) (`portfolio/`).
 
 ## Docs
 
@@ -39,19 +39,6 @@ CI publishes `ghcr.io/3d-bruckner/portfolio:main` from main once the checks pass
 - [MCP tools](docs/mcp.md): the 22 tools Claude uses, their inputs, results and guidance.
 - [ADR 0001](docs/adr/0001-own-app-for-the-portfolio.md): why an own app, and what changed while building it.
 - REST: `/api/v1/openapi.json`, committed as [`openapi.json`](openapi.json).
-
-## Where the work stands
-
-Four plans, in this order:
-
-| #   | Plan                                                                                                                                                                                                    | Repository                                              | State          |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | -------------- |
-| 1   | [next-app-kit](docs/superpowers/plans/2026-11-19-1-next-app-kit.md): sign-in, API tokens, MCP, REST, migrations and multipart as a library, plus its convention and one adoption issue per existing app | `Marceltov/next-app-kit`                                | done (v0.1.5)  |
-| 2   | [The upload app](docs/superpowers/plans/2026-11-19-2-upload-app.md), built on the kit                                                                                                                   | this one                                                | done (PR open) |
-| 3   | The site reads the export                                                                                                                                                                               | `3D-Bruckner/3dbruckner`                                | next           |
-| 4   | Deployment on products-1 and moving the 25 prints over                                                                                                                                                  | `3D-Bruckner/stacks`, `MarcelBruckner-Business/ansible` | next, after 3  |
-
-What was decided along the way, and why, is in [ADR 0001](docs/adr/0001-own-app-for-the-portfolio.md).
 
 ## Licence
 
