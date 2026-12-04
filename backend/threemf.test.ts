@@ -83,7 +83,7 @@ describe("readThreeMf", () => {
   it("oneColourPetg: no colour count for a single colour, PETG priced as PETG", async () => {
     const slice = `<config>${plate(1, 3600, 100, `<filament id="1" type="PETG HF" color="#00FF00" used_g="100"/>`)}</config>`;
     const got = await readThreeMf(bytesSource(threeMf({ "Metadata/slice_info.config": slice })));
-    expect(got.ok && got.value).toMatchObject({ sliced: true, printTimeMinutes: 60, weightGrams: 100, price: 8 });
+    expect(got.ok && got.value).toMatchObject({ sliced: true, printTimeMinutes: 60, weightGrams: 100, price: 14 });
     expect(got.ok && "colors" in got.value).toBe(false);
   });
 
@@ -126,23 +126,23 @@ describe("plainText", () => {
 
 describe("suggestedPrice", () => {
   it("matchesTheSite: 3dbruckner's formula, rounded up to whole euros", () => {
-    // 50 g PLA (2.25 €) + 2 h (2 €) + 2 € fee = 6.25 → 7; multi-colour: (4.25 × 1.1) + 2 = 6.675 → 7.
-    expect(exactPrice({ weightGrams: 50, printTimeMinutes: 120, multicolor: false, material: "PLA" })).toBe(6.25);
-    expect(suggestedPrice({ weightGrams: 50, printTimeMinutes: 120, multicolor: false, material: "PLA" })).toBe(7);
-    expect(suggestedPrice({ weightGrams: 50, printTimeMinutes: 120, multicolor: true, material: "PLA" })).toBe(7);
-    expect(suggestedPrice({ weightGrams: 40, printTimeMinutes: 159, multicolor: false, material: "PLA" })).toBe(7);
+    // 50 g PLA (2.5 €) + 2 h (4 €) + 6 € fee = 12.5 → 13; multi-colour: (6.5 × 1.1) + 6 = 13.15 → 14.
+    expect(exactPrice({ weightGrams: 50, printTimeMinutes: 120, multicolor: false, material: "PLA" })).toBe(12.5);
+    expect(suggestedPrice({ weightGrams: 50, printTimeMinutes: 120, multicolor: false, material: "PLA" })).toBe(13);
+    expect(suggestedPrice({ weightGrams: 50, printTimeMinutes: 120, multicolor: true, material: "PLA" })).toBe(14);
+    expect(suggestedPrice({ weightGrams: 40, printTimeMinutes: 159, multicolor: false, material: "PLA" })).toBe(14);
   });
   it("staysOnAWholeEuro: an exact price isn't pushed up by a float's last digits", () => {
-    // 100 g PLA (4.5 €) + 90 min (1.5 €) + 2 € fee = 8.
-    expect(suggestedPrice({ weightGrams: 100, printTimeMinutes: 90, multicolor: false, material: "PLA" })).toBe(8);
-    // (2.25 + 2.75) × 1.1 + 2 = 7.5 → 8, and 20 g + 60 min with the surcharge: (0.9 + 1) × 1.1 + 2 = 4.09 → 5.
-    expect(suggestedPrice({ weightGrams: 50, printTimeMinutes: 165, multicolor: true, material: "PLA" })).toBe(8);
-    expect(suggestedPrice({ weightGrams: 20, printTimeMinutes: 60, multicolor: true, material: "PLA" })).toBe(5);
+    // 100 g PLA (5 €) + 90 min (3 €) + 6 € fee = 14.
+    expect(suggestedPrice({ weightGrams: 100, printTimeMinutes: 90, multicolor: false, material: "PLA" })).toBe(14);
+    // (2.5 + 5.5) × 1.1 + 6 = 14.8 → 15, and 20 g + 60 min with the surcharge: (1 + 2) × 1.1 + 6 = 9.3 → 10.
+    expect(suggestedPrice({ weightGrams: 50, printTimeMinutes: 165, multicolor: true, material: "PLA" })).toBe(15);
+    expect(suggestedPrice({ weightGrams: 20, printTimeMinutes: 60, multicolor: true, material: "PLA" })).toBe(10);
   });
   it("partsAddUp: material, time, surcharge and fee are the price before rounding", () => {
     const parts = priceParts({ weightGrams: 50, printTimeMinutes: 120, multicolor: true, material: "PLA" });
-    expect(parts).toMatchObject({ material: 2.25, time: 2, fee: 2 });
-    expect(parts.multicolor).toBeCloseTo(0.425);
-    expect(Math.round(parts.material + parts.time + parts.multicolor + parts.fee)).toBe(7);
+    expect(parts).toMatchObject({ material: 2.5, time: 4, fee: 6 });
+    expect(parts.multicolor).toBeCloseTo(0.65);
+    expect(Math.round(parts.material + parts.time + parts.multicolor + parts.fee)).toBe(13);
   });
 });
