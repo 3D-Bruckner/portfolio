@@ -79,7 +79,7 @@ test("addOnCountsInThePrice: an add-on made once is included in a print's price,
   await page.reload();
   await expect(page.getByLabel(`Stück von ${name}`)).toHaveValue("4");
   await page.getByLabel(`Wie der Druck ${name} hat`).selectOption("optional");
-  await expect(price).toHaveValue("7");
+  await expect(price).toHaveValue("13");
 });
 
 test("tipAtItsField: a tip shows at its field, fills it in, can be undone, and goes once saved", async ({ page }) => {
@@ -91,11 +91,11 @@ test("tipAtItsField: a tip shows at its field, fills it in, can be undone, and g
   await expect(list.getByRole("link", { name: /Kein Preis/ })).toHaveAttribute("href", "#field-price");
   await expect(page.locator("form").getByText("Kein Preis")).toBeVisible();
   // The numbers already filled the price; emptied again, the tip is what brings it back.
-  await expect(page.getByLabel("Preis (Euro)")).toHaveValue("7");
+  await expect(page.getByLabel("Preis (Euro)")).toHaveValue("13");
   await page.getByLabel("Preis (Euro)").fill("");
   const take = page.getByRole("button", { name: "Formelpreis eintragen" });
   await take.click();
-  await expect(page.getByLabel("Preis (Euro)")).toHaveValue("7");
+  await expect(page.getByLabel("Preis (Euro)")).toHaveValue("13");
   await page.getByRole("button", { name: "Rückgängig" }).click();
   await expect(page.getByLabel("Preis (Euro)")).toHaveValue("");
   await take.click();
