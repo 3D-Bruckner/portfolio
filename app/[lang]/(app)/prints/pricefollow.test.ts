@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { followsFormula, formulaPrice, includedLines, marginOf, priceAfterNumbers } from "./pricefollow";
 
-// 50 g PLA 2.25 € + 2 h 2 € + 2 € fee = 6.25, rounded up.
+// 50 g PLA 2.5 € + 2 h 4 € + 6 € fee = 12.5, rounded up.
 const numbers = { weightGrams: 50, printTimeMinutes: 120, colors: 1 };
 
 describe("priceFollowsFormula", () => {
   it("gives no formula price while weight or time is missing", () => {
-    expect(formulaPrice(numbers)).toBe(7);
+    expect(formulaPrice(numbers)).toBe(13);
     expect(formulaPrice({ ...numbers, weightGrams: null })).toBeNull();
     expect(formulaPrice({ ...numbers, printTimeMinutes: null })).toBeNull();
   });
@@ -20,7 +20,7 @@ describe("priceFollowsFormula", () => {
 
   it("a following price takes the new formula price", () => {
     expect(priceAfterNumbers(7, true, { ...numbers, weightGrams: 200 })).toBe(formulaPrice({ ...numbers, weightGrams: 200 }));
-    expect(priceAfterNumbers(null, true, numbers)).toBe(7);
+    expect(priceAfterNumbers(null, true, numbers)).toBe(13);
   });
 
   it("an own price stays when the numbers change", () => {
@@ -40,7 +40,7 @@ describe("priceFollowsFormula", () => {
       addOns,
     );
     expect(lines).toEqual([{ pricePerPiece: 0.25, quantity: 4 }]);
-    expect(formulaPrice({ ...numbers, addOns: lines })).toBe(8); // 6.25 + 1.00 = 7.25
+    expect(formulaPrice({ ...numbers, addOns: lines })).toBe(14); // 12.5 + 1.00 = 13.5
   });
 
   it("says what the filament cost and what is left of the price", () => {

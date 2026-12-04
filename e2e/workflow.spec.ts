@@ -39,21 +39,21 @@ test("priceFollowsFormula: the price follows the numbers, an own price stays and
   const weight = page.getByLabel("Gewicht (Gramm)");
   await weight.fill("50");
   await page.getByLabel("Druckzeit (Minuten)").fill("120");
-  // 50 g PLA 2.25 € + 2 h 2 € + 2 € fee = 6.25, rounded up for customers.
-  await expect(page.getByText("Nach Preisformel (PLA): 6,25 €, aufgerundet 7 €")).toBeVisible();
-  await expect(price).toHaveValue("7");
-  // Clearing a number to retype it doesn't turn the price into an own price. 100 g: 4.50 + 2 + 2 = 8.50.
+  // 50 g PLA 2.50 € + 2 h 4 € + 6 € fee = 12.50, rounded up for customers.
+  await expect(page.getByText("Nach Preisformel (PLA): 12,50 €, aufgerundet 13 €")).toBeVisible();
+  await expect(price).toHaveValue("13");
+  // Clearing a number to retype it doesn't turn the price into an own price. 100 g: 5 + 4 + 6 = 15.
   await weight.fill("");
   await weight.fill("100");
-  await expect(price).toHaveValue("9");
+  await expect(price).toHaveValue("15");
   await price.fill("12");
-  await expect(page.getByText("Eigener Preis, Formel: 9 €")).toBeVisible();
+  await expect(page.getByText("Eigener Preis, Formel: 15 €")).toBeVisible();
   await weight.fill("50");
   await expect(price).toHaveValue("12");
   await page.getByRole("button", { name: "Zurück zur Formel" }).click();
-  await expect(price).toHaveValue("7");
+  await expect(price).toHaveValue("13");
   await weight.fill("100");
-  await expect(price).toHaveValue("9");
+  await expect(price).toHaveValue("15");
 });
 
 test("addOnCountsInThePrice: an add-on made once is included in a print's price, and an offered one is not", async ({ page }) => {
@@ -68,11 +68,11 @@ test("addOnCountsInThePrice: an add-on made once is included in a print's price,
   const price = page.locator("#field-price");
   await page.getByLabel("Gewicht (Gramm)").fill("50");
   await page.getByLabel("Druckzeit (Minuten)").fill("120");
-  await expect(price).toHaveValue("7");
+  await expect(price).toHaveValue("13");
   await page.getByLabel(`Wie der Druck ${name} hat`).selectOption("included");
   await page.getByLabel(`Stück von ${name}`).fill("4");
-  // 6.25 + 4 × 0.25 = 7.25, rounded up for customers.
-  await expect(price).toHaveValue("8");
+  // 12.50 + 4 × 0.25 = 13.50, rounded up for customers.
+  await expect(price).toHaveValue("14");
   await expect(page.getByText("Extras 1,00 €")).toBeVisible();
   await page.getByRole("button", { name: "Speichern" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Gespeichert" })).toBeVisible();

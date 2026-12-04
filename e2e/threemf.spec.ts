@@ -27,8 +27,8 @@ test("fillFromThreeMf: a sliced 3MF fills time, weight, colours, price, an empty
   await expect(page.getByLabel("Druckzeit (Minuten)")).toHaveValue("120");
   await expect(page.getByLabel("Gewicht (Gramm)")).toHaveValue("50");
   await expect(page.getByLabel("Farben", { exact: true })).toHaveValue("2");
-  // 50 g PLA 2.25 € + 2 h 2 € + 2 € fee, multi-colour: (4.25 × 1.1) + 2 = 6.675 → 7.
-  await expect(page.getByLabel("Preis (Euro)")).toHaveValue("7");
+  // 50 g PLA 2.50 € + 2 h 4 € + 6 € fee, multi-colour: (6.50 × 1.1) + 6 = 13.15 → 14.
+  await expect(page.getByLabel("Preis (Euro)")).toHaveValue("14");
   await expect(page.getByLabel("Titel", { exact: true })).toHaveValue("Plane Radar");
   await expect(page.getByLabel("Beschreibung")).toHaveValue("Live ADS-B.");
 
